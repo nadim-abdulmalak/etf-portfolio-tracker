@@ -53,4 +53,4 @@ This is a clean copy of the private app I use, without my transactions or its ea
 
 ---
 
-Designed and directed by [Nadim Abdul Malak](https://github.com/cook-with-claude), built with Claude Code. [MIT licence](LICENSE).
+Designed and directed by [Nadim Abdul Malak](https://github.com/nadim-abdulmalak), built with Claude Code. [MIT licence](LICENSE).
