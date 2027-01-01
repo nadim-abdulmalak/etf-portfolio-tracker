@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0d1b2a"/>
+  <!-- The N -->
+  <path d="M12.5 51.5V18.5H19.7L37.3 38.5V18.5H44.5V51.5H37.3L19.7 31.5V51.5Z" fill="#fff" stroke="#fff" stroke-linejoin="round"/>
+  <!-- The rising line, drawn first in the background colour so a thin gap separates it from the N -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 46.5L24.5 31L33.5 38.5L54.5 13M55.3 21.5L54.5 13L46.0 13.8" stroke="#0d1b2a" stroke-width="5.8"/>
+    <path d="M9.5 46.5L24.5 31L33.5 38.5L54.5 13M55.3 21.5L54.5 13L46.0 13.8" stroke="#3ecf8e" stroke-width="4.2"/>
+  </g>
+</svg>

@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Built from the navy in the logo. Every text and series colour here was
+   measured against the surfaces it sits on (4.5:1 for text, 3:1 for chart
+   marks), so re-check before nudging one. */
+@layer base {
+  :root,
+  .dark {
+    --background: 211.4 42.9% 9.6%;
+    --foreground: 206.7 36% 95.1%;
+    --card: 210 39.4% 12.9%;
+    --card-foreground: 206.7 36% 95.1%;
+    --popover: 210 34.9% 16.9%;
+    --popover-foreground: 206.7 36% 95.1%;
+    --primary: 206.7 36% 95.1%;
+    --primary-foreground: 209 49.2% 12.4%;
+    --secondary: 210 34.9% 16.9%;
+    --secondary-foreground: 206.7 36% 95.1%;
+    --muted: 210 34.9% 16.9%;
+    --muted-foreground: 208.2 19.3% 65.5%;
+    --accent: 210 34.9% 16.9%;
+    --accent-foreground: 206.7 36% 95.1%;
+    --raised: 209.2 30.1% 24.1%;
+    --destructive: 356.3 56.3% 44.9%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 32.1% 20.8%;
+    --input: 209.2 30.1% 28%;
+    --ring: 154.7 60.5% 56.3%;
+    --radius: 0.75rem;
+
+    --gain: 154.7 60.5% 56.3%;
+    --loss: 0 100% 75.1%;
+    --warn: 33 84.3% 67.5%;
+
+    /* Holdings. The order was checked too: neighbours must stay distinguishable
+       to colour-blind readers. */
+    --series-1: #338ced;
+    --series-2: #00a888;
+    --series-3: #d28e05;
+    --series-4: #e24d8b;
+    --series-5: #0aac23;
+    --series-6: #9887ef;
+    --series-7: #eb6263;
+  }
+
+  html.light {
+    --background: 204 26.3% 96.3%;
+    --foreground: 209 49.2% 12.4%;
+    --card: 0 0% 100%;
+    --card-foreground: 209 49.2% 12.4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 209 49.2% 12.4%;
+    --primary: 209 49.2% 12.4%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 204 27.8% 92.9%;
+    --secondary-foreground: 209 49.2% 12.4%;
+    --muted: 204 27.8% 92.9%;
+    --muted-foreground: 208.2 17% 39.2%;
+    --accent: 204 27.8% 92.9%;
+    --accent-foreground: 209 49.2% 12.4%;
+    --raised: 0 0% 100%;
+    --border: 206.3 26.7% 88.2%;
+    --input: 206.3 20% 78%;
+    --ring: 155.7 84.1% 24.7%;
+
+    --gain: 155.7 84.1% 24.7%;
+    --loss: 355.6 63.4% 46.1%;
+    --warn: 35.7 100% 27.1%;
+
+    --series-1: #1f6fd0;
+    --series-2: #00876d;
+    --series-3: #b27400;
+    --series-4: #c73a77;
+    --series-5: #15851f;
+    --series-6: #7461d8;
+    --series-7: #cf4546;
+  }
+
+  /* Native date pickers, scrollbars and autofill follow the theme. */
+  html { color-scheme: dark; }
+  html.light { color-scheme: light; }
+  .dark { color-scheme: dark; }
+
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Digits of equal width, so figures line up and don't jitter as they change. */
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2 { text-wrap: balance; }
+  /* Prevent 300ms tap delay and double-tap zoom on iOS */
+  button, a, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  .field-label { @apply mb-1.5 block text-sm font-medium; }
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+}
+
+@layer utilities {
+  /* iOS safe-area insets. These set the padding outright, so a px-4 or py-6 on
+     the same element is ignored — use the -extra variables for the base padding,
+     or the content ends up flush against the edge of the screen. */
+  .safe-top { padding-top: calc(env(safe-area-inset-top) + var(--safe-top-extra, 0px)); }
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + var(--safe-bottom-extra, 0px)); }
+  .safe-x {
+    padding-left: calc(env(safe-area-inset-left) + var(--safe-x-extra, 0px));
+    padding-right: calc(env(safe-area-inset-right) + var(--safe-x-extra, 0px));
+  }
+}
